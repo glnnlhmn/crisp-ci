@@ -1,0 +1,65 @@
+# Path: pyproject.toml
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crisp-ci"
+version = "0.1.0"
+description = "Config-driven CLI for Git hooks, GitHub Actions CI workflows, and Git/GitHub repository governance."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Glenn D Lehman" }]
+dependencies = [
+  "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.120",
+  "radon>=6.0",
+]
+
+[project.scripts]
+crisp = "crisp_ci.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_ignores = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+  "unit: Pure in-memory logic with zero disk I/O, subprocess calls, or network calls.",
+  "regression: Boundary conditions, invalid inputs, error branches, and bug-fix reproductions.",
+  "integration: Multi-component workflows involving filesystem mutations, persistence, or CLI pipelines.",
+  "integrity: Whole-project schema constraints, directory topology checks, and enum parity invariants.",
+  "smoke: High-level end-to-end gateway checks on primary entrypoints.",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["crisp_ci"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
