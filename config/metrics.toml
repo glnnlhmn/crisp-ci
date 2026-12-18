@@ -1,0 +1,21 @@
+# Path: config/metrics.toml
+# ==============================================================================
+# gd-metrics Telemetry Configuration for crisp-ci
+# ==============================================================================
+
+[telemetry]
+default_scopes = ["src"]
+sync_sheets_by_default = true
+sheet_id = "1__YpK6ZQ2Vz-wtHUpirl9uTiYAVgyXD1wRpz4T3Lb2c"
+sheet_url = "https://docs.google.com/spreadsheets/d/1__YpK6ZQ2Vz-wtHUpirl9uTiYAVgyXD1wRpz4T3Lb2c/edit"
+write_local_report = true
+
+[gates.coverage]
+src = 95.0
+
+[[batches]]
+id = "CRISP-CI"
+scope = "src"
+tier = "Core"
+paths = ["src/crisp_ci"]
+test_paths = ["tests/test_crisp_ci"]
